@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly GitHub repo sync for chaseburger.top
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1h
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

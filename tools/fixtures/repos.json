@@ -1,0 +1,8 @@
+{
+ "user": "Eihei3232",
+ "synced_at": "2026-12-03T06:00:00+00:00",
+ "repos": [
+  {"name": "chaseburger-site", "description": "Sample row for local tests only: the source of this website.", "url": "https://github.com/Eihei3232/chaseburger-site", "language": "JavaScript", "stars": 3, "pushed_at": "2026-12-03T05:00:00Z", "archived": false},
+  {"name": "a-very-long-repository-name-that-should-wrap-on-phones", "description": "<img src=x onerror=alert(1)> must show as plain text", "url": "https://github.com/Eihei3232/long", "language": "", "stars": 0, "pushed_at": "2026-11-20T00:00:00Z", "archived": false}
+ ]
+}

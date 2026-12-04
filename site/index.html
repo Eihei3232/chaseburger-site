@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chase Burger</title>
+<meta name="description" content="Chase 的个人主页：在做的事、GitHub 仓库和其他小站。">
+<meta name="theme-color" content="#ffc629" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1a0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chase Burger">
+<meta property="og:description" content="Chase 的个人主页：在做的事、GitHub 仓库和其他小站。">
+<meta property="og:url" content="https://chaseburger.top/">
+<link rel="canonical" href="https://chaseburger.top/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cb-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/burger.js" defer></script>
+<script src="assets/js/chase.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#about">跳到正文</a>
+<header class="nav"><div class="wrap navrow">
+  <a class="brand" href="#top" aria-label="Chase Burger 首页"><svg viewBox="-216 112 432 270" aria-hidden="true"><use href="#c-body"/></svg>Chase Burger</a>
+  <nav class="links" aria-label="站内导航"><a href="#about">关于我</a><a href="#now">在做的事</a><a href="#menu">仓库菜单</a><a href="#sites">我的分店</a><a href="#contact">联系我</a></nav>
+</div>
+<div class="race" aria-hidden="true"><div class="bar" id="rbar"></div>
+  <svg id="rr" viewBox="-216 112 432 270"><use href="#c-body"/><use href="#f-run"/></svg>
+  <svg id="rc" viewBox="-216 112 432 270"><use href="#c-body"/><use href="#f-chase"/></svg>
+</div></header>
+
+<main>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div class="htop">
+      <h1>Chase Burger</h1>
+      <div class="intro">
+        <p class="hi">你好，我是 Chase。</p>
+        <p>写代码，做学习工具，总在追点什么：新想法、deadline，还有前面那个汉堡。</p>
+        <div class="btns"><a class="btn solid" href="#menu">看看仓库菜单</a><button class="btn" id="pause" type="button" aria-pressed="false">暂停追逐</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 1200 400" role="img" aria-label="一个汉堡在街上追另一个汉堡，鼠标可以指挥后面那个">
+      <defs>
+        <pattern id="chk" width="48" height="48" y="352" patternUnits="userSpaceOnUse"><rect class="chk" width="24" height="24"/><rect class="chk" x="24" y="24" width="24" height="24"/></pattern>
+        <mask id="runBite" maskUnits="userSpaceOnUse" x="-500" y="0" width="1000" height="500"><rect x="-500" y="0" width="1000" height="500" fill="#fff"/><g id="holes" fill="#000"></g></mask>
+      </defs>
+      <g id="sun" transform="translate(1040 110)"><circle class="sun" r="64"/><g fill="#efd393"><ellipse cx="-24" cy="-20" rx="7" ry="3.5" transform="rotate(-20 -24 -20)"/><ellipse cx="10" cy="-34" rx="7" ry="3.5" transform="rotate(15 10 -34)"/><ellipse cx="28" cy="-6" rx="7" ry="3.5" transform="rotate(-35 28 -6)"/><ellipse cx="-8" cy="8" rx="7" ry="3.5" transform="rotate(25 -8 8)"/><ellipse cx="-34" cy="18" rx="7" ry="3.5"/></g></g>
+      <g id="bottles"></g>
+      <rect id="floor" x="0" y="352" width="1200" height="48" fill="url(#chk)"/>
+      <line id="floorLine" class="floorline" x1="0" y1="352" x2="1200" y2="352"/>
+      <ellipse id="shR" class="shadow" cx="760" cy="355" rx="60" ry="7"/>
+      <ellipse id="shC" class="shadow" cx="300" cy="355" rx="78" ry="8"/>
+      <g id="puffs"></g>
+      <g id="runner" transform="translate(760 352) scale(.78)">
+        <g id="rLB" class="leg" transform="translate(-20,-36)"><path d="M0 0V30"/><ellipse class="shoeR" cx="9" cy="32" rx="14" ry="7"/></g>
+        <g id="rLF" class="leg" transform="translate(20,-36)"><path d="M0 0V30"/><ellipse class="shoeR" cx="9" cy="32" rx="14" ry="7"/></g>
+        <g transform="translate(0,-34) scale(.4) translate(0,-374)"><g id="rBody"><use href="#c-body"/><use href="#f-run"/></g></g>
+      </g>
+      <g id="chaser" transform="translate(300 352)">
+        <g id="cLB" class="leg" transform="translate(-20,-36)"><path d="M0 0V30"/><ellipse class="shoeC" cx="9" cy="32" rx="14" ry="7"/></g>
+        <g id="cLF" class="leg" transform="translate(20,-36)"><path d="M0 0V30"/><ellipse class="shoeC" cx="9" cy="32" rx="14" ry="7"/></g>
+        <g transform="translate(0,-34) scale(.4) translate(0,-374)"><use href="#c-body"/><use href="#f-chase"/></g>
+      </g>
+      <text id="pop" x="0" y="0" text-anchor="middle" opacity="0">啊呜！</text>
+    </svg>
+    <div class="hud"><span class="score">追上了 <span id="score">0</span> 次</span><span class="tip">鼠标往哪儿，后面那个就往哪儿追；手机上左右拖</span></div>
+  </div>
+</section>
+
+<section class="band" id="about"><div class="wrap">
+  <div class="head"><svg class="ico" viewBox="-200 -4 400 130" aria-hidden="true"><use href="#d-bunTop"/></svg><div><h2>关于我</h2><p class="lede">先认识一下</p></div></div>
+  <div class="two">
+    <div>
+      <p>我是一名在读学生，喜欢把学习这件事做成有反馈、有动画的小游戏。最近在做一个叫「观星台」的学习站，把课程拆成一颗颗星星，边问边学。</p>
+      <p>平时写 Python 和前端，喜欢把脑子里的想法尽快做成能点、能玩的东西。</p>
+    </div>
+    <div class="card"><h3>常用配料</h3><ul class="tags"><li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>Git</li><li>Linux</li></ul>
+      <dl><dt>英文名</dt><dd>Chase</dd><dt>最近在追</dt><dd>新想法和 deadline</dd><dt>口味</dt><dd>多加芝士</dd></dl></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="now"><div class="wrap">
+  <div class="head"><svg class="ico" viewBox="-212 -10 424 56" aria-hidden="true"><use href="#d-lettuce"/></svg><div><h2>在做的事</h2><p class="lede">最近在追的事</p></div></div>
+  <ol class="nowlist">
+    <li><span class="st">进行中</span><b>观星台</b><p>课程学习站：每颗星是一个知识点，答对才算点亮。</p></li>
+    <li><span class="st">进行中</span><b>这个网站</b><p>你正在看的这一页，会一直慢慢加东西。</p></li>
+    <li><span class="st plan">刚上架</span><b>第一个公开仓库</b><p>本站源码公开了，就是仓库菜单里的第一道菜。</p></li>
+  </ol>
+</div></section>
+
+<section class="band menu" id="menu"><div class="wrap">
+  <div class="head"><svg class="ico" viewBox="-218 -4 436 60" aria-hidden="true"><use href="#d-cheese"/></svg><div><h2>仓库菜单</h2><p class="lede">本店招牌。我在 GitHub 公开的仓库会自动上架</p></div><a class="gh" href="https://github.com/Eihei3232">GitHub @Eihei3232 ↗</a></div>
+  <div class="board">
+    <div class="checker"></div>
+    <div class="boardin">
+      <div class="bh"><span class="disp">今日供应</span><span id="repoCount">公开仓库 0 道</span></div>
+      <div class="empty" id="repoEmpty">
+        <svg viewBox="0 0 120 86" aria-hidden="true"><ellipse class="plate" cx="60" cy="78" rx="56" ry="7"/><g class="lid"><path class="dome" d="M14 72a46 46 0 0 1 92 0z"/><path d="M30 52q6-16 22-20" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/><circle class="knob" cx="60" cy="22" r="6"/></g><path class="rim" d="M8 72h104"/></svg>
+        <div><b>主厨备菜中</b><p>还没有公开仓库。第一道上架后，这里会自动出现它的名字、简介、语言和星标。</p></div>
+      </div>
+      <ul class="dishes" id="repoGhosts" aria-hidden="true">
+        <li class="dish ghost"><span class="n">即将上架</span><span class="dots"></span><span class="pr">★ —</span><p class="desc">仓库简介</p><p class="meta">语言 · 最近更新</p></li>
+        <li class="dish ghost"><span class="n">即将上架</span><span class="dots"></span><span class="pr">★ —</span><p class="desc">仓库简介</p><p class="meta">语言 · 最近更新</p></li>
+        <li class="dish ghost"><span class="n">即将上架</span><span class="dots"></span><span class="pr">★ —</span><p class="desc">仓库简介</p><p class="meta">语言 · 最近更新</p></li>
+      </ul>
+      <ul class="dishes" id="repoList" hidden></ul>
+      <p class="sync" id="repoSync">每小时从 GitHub 同步一次</p>
+      <h3 class="kitchen">后厨在做<small>私有仓库，代码暂不公开</small></h3>
+      <ul class="dishes">
+        <li class="dish real"><span class="n">观星台</span><span class="dots"></span><span class="pr chip">私有</span><p class="desc">课程星图学习站，边问边学</p><p class="meta">Python · JavaScript</p></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sites" id="sites"><div class="wrap">
+  <div class="head"><svg class="ico" viewBox="-200 -4 400 70" aria-hidden="true"><use href="#d-patty"/></svg><div><h2>我的分店</h2><p class="lede">同一个厨房做的其他站点</p></div></div>
+  <div class="shops">
+    <div class="shop"><span class="no">分店 1 号</span><h3>观星台</h3><p>课程学习站，需要登录，仅自用。</p><code>stargazer.chaseburger.top</code> <span class="chip">即将开放</span></div>
+    <div class="shop soon"><span class="no">分店 2 号</span><h3>筹备中</h3><p>下一个小站还在想，想好了就挂在这里。</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band foot" id="contact"><div class="wrap">
+  <div class="head"><svg class="ico" viewBox="-192 -4 384 62" aria-hidden="true"><use href="#d-bunBottom"/></svg><div><h2>联系我</h2><p class="lede">想一起追点什么，可以从这里找到我</p></div></div>
+  <div class="contacts"><a href="https://github.com/Eihei3232">GitHub · @Eihei3232</a></div>
+  <div class="ending">
+    <svg viewBox="0 0 400 170" aria-hidden="true"><line class="ground" x1="10" y1="160" x2="390" y2="160"/>
+      <g transform="translate(118,160)"><g transform="scale(.4) translate(0,-374)"><use href="#c-body"/><use href="#f-chase"/></g></g>
+      <g transform="translate(298,160) scale(-.78,.78)"><g transform="scale(.4) translate(0,-374)"><g mask="url(#footBite)"><use href="#c-body"/><use href="#f-run"/></g></g></g>
+    </svg>
+    <p>追到底了，谢谢你一路跟来。</p>
+  </div>
+  <div class="legal">
+    <p>© <span id="year">2026</span> Chase · 个人主页，不提供任何商品或服务</p>
+    <!-- RELEASE: replace both placeholders with the real numbers before going public (see README). -->
+    <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">ICP备案号待填写</a> · <a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener">公网安备号待填写</a></p>
+  </div>
+</div></footer>
+</body>
+</html>
