@@ -1,5 +1,15 @@
 {
  "user": "Eihei3232",
- "synced_at": "2026-12-03T17:33:08+00:00",
- "repos": []
+ "synced_at": "2026-12-04T13:21:52+00:00",
+ "repos": [
+  {
+   "name": "chaseburger-site",
+   "description": "这个网站本身：一只汉堡追着另一只跑的个人主页",
+   "url": "https://github.com/Eihei3232/chaseburger-site",
+   "language": "JavaScript",
+   "stars": 0,
+   "pushed_at": "2026-12-04T13:21:49Z",
+   "archived": false
+  }
+ ]
 }
