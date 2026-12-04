@@ -56,6 +56,10 @@ python3 tools/subset_fonts.py
 4. 把 `deploy/Caddyfile.snippet` 加进 `/etc/caddy/Caddyfile`（服务器上其他站点的原有配置保持不动），云防火墙放行 443，`caddy validate` 后 reload。
 5. 填好备案号，`python3 tools/check_release.py --release` 通过后再上传一次。
 
+## 许可证
+
+代码和插画（包括汉堡角色）以 [MIT 许可证](LICENSE) 发布。`site/assets/fonts/` 里的字体不在此列，它们沿用 SIL Open Font License 1.1，许可证文件就放在字体旁边。
+
 ## 待办
 
 - 关于我、在做的事：定稿文案。
